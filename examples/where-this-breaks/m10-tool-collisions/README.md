@@ -28,5 +28,5 @@ wrong thing** — and the tool that lost the race is the one you were relying on
 
 ## The fix
 
-Namespace tools by server (`analytics.search`), and make duplicate registration **throw** rather
+Namespace tools by server (`analytics_search`), and make duplicate registration **throw** rather
 than overwrite. That converts a silent production misroute into a startup error you fix once.

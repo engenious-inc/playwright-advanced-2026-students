@@ -38,7 +38,7 @@ server.registerTool(
     inputSchema: {
       test_path_pattern: z
         .string()
-        .describe('Glob pattern matching test file paths, e.g. "login*" or "tests/auth/**".'),
+        .describe('Glob pattern matching test file paths, e.g. "*login*" or "tests/auth/**".'),
       window_days: z
         .number()
         .min(1)

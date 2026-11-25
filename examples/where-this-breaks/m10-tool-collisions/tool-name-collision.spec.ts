@@ -35,7 +35,7 @@ function registerNaive(tools: Tool[]): Map<string, Tool> {
 function registerNamespaced(tools: Tool[]): Map<string, Tool> {
   const registry = new Map<string, Tool>();
   for (const tool of tools) {
-    const key = `${tool.server}.${tool.name}`;
+    const key = `${tool.server}_${tool.name}`;
     if (registry.has(key)) throw new Error(`duplicate tool registration: ${key}`);
     registry.set(key, tool);
   }
@@ -58,8 +58,8 @@ test('THE FIX — namespacing keeps both, and real duplicates fail loudly', asyn
   const registry = registerNamespaced([analytics, filesystem]);
 
   expect(registry.size).toBe(2);
-  expect(registry.get('analytics.search')?.run()).toBe('rows from warehouse');
-  expect(registry.get('filesystem.search')?.run()).toBe('paths on disk');
+  expect(registry.get('analytics_search')?.run()).toBe('rows from warehouse');
+  expect(registry.get('filesystem_search')?.run()).toBe('paths on disk');
 
   // A genuine duplicate is now a startup error, not a production misroute.
   expect(() => registerNamespaced([analytics, analytics])).toThrow(/duplicate tool registration/);
