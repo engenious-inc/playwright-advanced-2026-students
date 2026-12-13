@@ -28,6 +28,11 @@
     "juice-shop:up": "docker compose -f docker/juice-shop.docker-compose.yml up -d",
     "juice-shop:down": "docker compose -f docker/juice-shop.docker-compose.yml down",
     "mcp-server:dev": "tsx mcp-server/src/index.ts",
+    "demo:canvas": "tsx scripts/demo-canvas.mjs",
+    "demo:tier1": "tsx scripts/demo-tier1.mjs",
+    "demo:tier2": "tsx scripts/demo-tier2.mjs",
+    "demo:tier3": "tsx scripts/demo-tier3.mjs",
+    "test:m11:challenges": "playwright test tests/m11/challenges --project=chromium",
     "test:mcp": "tsx --test mcp-server/test/**/*.test.ts",
     "test:m11": "playwright test tests/m11",
     "test:m12": "playwright test tests/m12",
@@ -36,6 +41,9 @@
     "test:m15": "playwright test tests/m15 tests/auth.setup.ts --project=setup --project=juice-shop",
     "test:m20": "playwright test tests/m20 --project=chromium",
     "prepare": "husky"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.110.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",

@@ -92,6 +92,11 @@ export async function tier1Locate(page: Page, query: string): Promise<TierResult
   return result;
 }
 
+/** Entries currently cached — lets a caller tell a cache hit (size unchanged) from a miss. */
+export function tier1CacheSize(): number {
+  return cache.size;
+}
+
 /** Test-only — reset cache between runs to avoid cross-test contamination. */
 export function _resetTier1Cache(): void {
   cache.clear();
