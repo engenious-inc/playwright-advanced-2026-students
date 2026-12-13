@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Canvas player fixture</title>
+    <style>
+      body {
+        margin: 0;
+        background: #101014;
+      }
+      canvas {
+        display: block;
+        margin: 80px 0 0 120px;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      M11 11.D fixture: a video-player UI drawn entirely on one <canvas>. The play button and the
+      scrubber are pixels, not elements, so the accessibility tree holds nothing to find them by.
+      The only observable state is canvas.dataset.state, flipped by a click on the play button.
+      window.playButtonBox (page coordinates) exists for the offline spec; the live demo never reads it.
+    -->
+    <canvas id="player" width="960" height="540" data-state="paused"></canvas>
+    <script>
+      const canvas = document.getElementById('player');
+      const ctx = canvas.getContext('2d');
+      const play = { x: 24, y: 468, width: 48, height: 48 };
+
+      function draw(state) {
+        ctx.fillStyle = '#1b2a41';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.6)';
+        ctx.fillRect(0, 452, canvas.width, 88);
+
+        ctx.fillStyle = '#ffffff';
+        if (state === 'paused') {
+          ctx.beginPath();
+          ctx.moveTo(play.x + 14, play.y + 8);
+          ctx.lineTo(play.x + 14, play.y + 40);
+          ctx.lineTo(play.x + 40, play.y + 24);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.fillRect(play.x + 12, play.y + 8, 8, 32);
+          ctx.fillRect(play.x + 28, play.y + 8, 8, 32);
+        }
+
+        ctx.fillStyle = '#4a5568';
+        ctx.fillRect(100, 488, 820, 8);
+        ctx.fillStyle = '#e50914';
+        ctx.fillRect(100, 488, state === 'paused' ? 0 : 120, 8);
+      }
+
+      function insidePlay(x, y) {
+        return x >= play.x && x <= play.x + play.width && y >= play.y && y <= play.y + play.height;
+      }
+
+      canvas.addEventListener('click', (event) => {
+        const rect = canvas.getBoundingClientRect();
+        if (!insidePlay(event.clientX - rect.left, event.clientY - rect.top)) return;
+        const next = canvas.dataset.state === 'paused' ? 'playing' : 'paused';
+        canvas.dataset.state = next;
+        draw(next);
+      });
+
+      draw('paused');
+      const rect = canvas.getBoundingClientRect();
+      window.playButtonBox = {
+        x: Math.round(rect.left + play.x),
+        y: Math.round(rect.top + play.y),
+        width: play.width,
+        height: play.height,
+      };
+    </script>
+  </body>
+</html>
