@@ -84,6 +84,8 @@ npx playwright test tests/m07 tests/m12 --headed --project=chromium --workers=1
 | **Architecture & Ops**  | M14 – M16 | Test data + fixtures at depth, auth at scale, CI/CD economics + capstone                                          |
 | **Advanced extensions** | M17 – M20 | Performance testing (Lighthouse + Web Vitals), synthetic monitoring, component testing, testing AI & LLM features |
 
+Each module ends with a short self-check quiz: see [`docs/quizzes/`](./docs/quizzes/README.md).
+
 ### Release & viewing order
 
 The table above is the **repo's internal organization** — modules keyed by thematic code `M01`–`M20`. **Modules release in strict syllabus order: Module 0 (orientation) ships at launch alongside Module 1 (the debut), then M2 → M20 follow in sequence.** There is no separate internal-vs-public numbering: the module number, the release order, and the "Module N" label you see in the course are all the same number. Release dates + order (authoritative): [`docs/schedule.md`](./docs/schedule.md).
